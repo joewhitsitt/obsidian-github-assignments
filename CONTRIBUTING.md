@@ -46,11 +46,11 @@ npm install
 
 ## Releasing
 
-Version lives in **three** files that must stay in sync — `package.json`, `manifest.json`, and `versions.json` (the release tag must match `manifest.json` exactly, **no `v` prefix**).
+Version lives in **three** files that must stay in sync — `package.json`, `manifest.json`, and `versions.json` (the release tag must match `manifest.json` exactly, **no `v` prefix**). The lockfile's root version (`package-lock.json`) moves with them; `npm version X.Y.Z --no-git-tag-version` updates it and runs `version-bump.mjs`, which rewrites `manifest.json` and only appends to `versions.json` when the minAppVersion is new — add the `X.Y.Z` entry to `versions.json` by hand if it is missing.
 
 **Release sequence:**
-1. Bump `package.json`, `manifest.json`, and `versions.json` to the new version.
-2. Run `npm run build` to generate `main.js` and `manifest.json`.
+1. Bump `package.json`, `package-lock.json`, `manifest.json`, and `versions.json` to the new version.
+2. Run `npm run build` to generate `main.js`.
 3. Land the version bump on `main` through a pull request (direct pushes are blocked by the [repository rules](https://github.com/joewhitsitt/obsidian-github-assignments/rules)).
 4. Create and push the tag: `git tag X.Y.Z && git push origin X.Y.Z`.
 
